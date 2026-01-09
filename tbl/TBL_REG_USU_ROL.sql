@@ -1,0 +1,41 @@
+USE Kustom 
+GO
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_WARNINGS ON
+GO
+PRINT '<<<<< START CREATING TBL: kustom.dbo.TBL_REG_USU_ROL" >>>>>' 
+GO
+IF  EXISTS (SELECT * FROM sysobjects where id = OBJECT_ID(N'dbo.TBL_REG_USU_ROL') and OBJECTPROPERTY(id, N'IsTable') = 1)
+	DROP TABLE dbo.TBL_REG_USU_ROL
+	PRINT '<<<<< DROP TBL - "Kustom.dbo.TBL_REG_USU_ROL >>>>>' 
+	
+/*
+Descripcion :	Tabla encargada de almacenar la información de los roles registrados en la CW REG_ROL.
+Autor		:	Julian Diaz 
+Fecha		:	2025/10
+Empresa		:	TCM PARTNERS
+Ejecucion	: 	SELECT * FROM dbo.TBL_REG_USU_ROL
+Ejemplo		:	
+Nota		: 	Se excluyen los acentos dentro de este documento.
+*/
+
+CREATE TABLE dbo.TBL_REG_USU_ROL( 
+
+ID_ROL INT IDENTITY(1, 1) PRIMARY KEY,
+ROL VARCHAR(50) NOT NULL UNIQUE,
+ESTADO CHAR (1) NOT NULL,
+ID_KONDOR_APP INT NULL,
+CONSTRAINT FK_TBL_KONDOR_APP FOREIGN KEY (ID_KONDOR_APP) REFERENCES Kustom.dbo.TBL_KONDOR_APP(ID_KONDOR_APP),
+CONSTRAINT chk_ESTADO CHECK ( ESTADO IN ('Y','N'))
+) 
+GO
+
+
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.TBL_REG_USU_ROL TO PUBLIC 
+GO
+PRINT '<<<<< END CREATING TBL: Kustom.dbo.TBL_REG_USU_ROL >>>>>' 
+GO
